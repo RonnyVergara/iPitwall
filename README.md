@@ -192,13 +192,26 @@ Position your layout **without leaving iRacing**. In the garage, stopped in pits
 - Switch anytime between **Live — iRacing**, the **Demo** recording (full 49-car GTP/LMP2/GT3 grid at Le Mans), your multi-car **iPitWall** recordings (`iPitWall-enregistre`), or any standard **iRacing `.ibt` telemetry file** at `0.25×` to `4×` playback speed.
 
 ### OBS Broadcast Integration
-Add a **Browser source** (`1920 × 1080`) in OBS pointing to (*Overlay → Copy OBS Source URL*):
+Copy a link in iPitWall, paste it in OBS (*Sources → + → Browser*), type the size iPitWall shows. Nothing to install.
 
-```text
-http://127.0.0.1:32182/?surface=obs
-```
+- **A widget or a group** — right-click it → *Copy OBS link*. OBS shows it alone, on a transparent background, with its shadow and effects:
 
-Append `&screen=<id>` to stream a secondary monitor's zone. The OBS source stays visible even when *Hide When Out of Car* hides your cockpit overlay.
+  ```text
+  http://127.0.0.1:32182/obs/Endurance/Track%20map
+  ```
+
+- **A whole screen** — right-click the empty canvas → *Copy OBS link — Screen 1 (main)* (or *Screen 2*…).
+  The *Overlay* menu → *Copy OBS Link (Main Screen)* copies the main screen of the open layout:
+
+  ```text
+  http://127.0.0.1:32182/obs/Endurance
+  http://127.0.0.1:32182/obs/Endurance?screen=2779098405
+  ```
+
+A link names its layout and shows it whatever layout is open in iPitWall — iPitWall only loads the layouts an OBS
+source shows. Edits reach OBS within a second. **Renaming the layout or the element breaks its link**: OBS then
+shows a transparent page, so copy the link again. OBS follows the same *Show on* and *Show only when* rules as
+the overlay, and stays visible even when *Hide When Out of Car* hides your cockpit overlay.
 
 ---
 
